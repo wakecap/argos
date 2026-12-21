@@ -27,6 +27,9 @@ RUN --mount=type=secret,id=TURBO_TOKEN \
   TURBO_TOKEN="$(cat /run/secrets/TURBO_TOKEN)" BUILD_MODE=production pnpm run build
 RUN pnpm run clean-deps
 RUN pnpm install --prod
+# Lockfiles that a dependency ships inside its own tarball. Nothing installs from
+# them, but image scanners read them and report versions the image does not have.
+RUN rm -f node_modules/.pnpm/@apollo+protobufjs@*/node_modules/@apollo/protobufjs/cli/package-lock.json
 
 # Frontend build output on its own, so CI can lift it out of the same cached
 # build and upload it to the asset CDN:
@@ -41,6 +44,13 @@ FROM scratch AS dist
 COPY --from=build /app/apps/frontend/dist /
 
 # Default target for wakecap/actions build-image, which has no `target` input:
-# the app image. Upstream's release workflow passes `target: build` /
-# `target: dist` explicitly, so this stage changes only the default.
-FROM build AS runtime
+# the app image. Copy only the final /app: `FROM build` would keep the layers
+# with the dev dependencies and the pnpm store, which `clean-deps` deletes from
+# the file system but not from the image, so image scanners still report them.
+FROM base AS runtime
+ARG TURBO_TEAM
+ARG ASSETS_BASE_URL
+ENV TURBO_TEAM=$TURBO_TEAM
+ENV ASSETS_BASE_URL=$ASSETS_BASE_URL
+WORKDIR /app
+COPY --from=build /app /app
