@@ -33,7 +33,7 @@ overrides:
   react-router: "catalog:"
   sharp: ^0.35.1
   uuid: ^14.0.0
-  undici: ^8.11.2
+  undici: ^8.12.2
   ws: ^8.20.1
 
 allowBuilds:
