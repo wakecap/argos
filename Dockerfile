@@ -52,5 +52,11 @@ ARG TURBO_TEAM
 ARG ASSETS_BASE_URL
 ENV TURBO_TEAM=$TURBO_TEAM
 ENV ASSETS_BASE_URL=$ASSETS_BASE_URL
+# The app runs on `node` alone. The package managers of the base image only add
+# the CVEs of their own dependencies.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+  /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+  /usr/local/bin/pnpm /usr/local/bin/pnpx /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+  /opt/yarn*
 WORKDIR /app
 COPY --from=build /app /app
