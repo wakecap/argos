@@ -26,7 +26,9 @@ RUN pnpm install --offline --frozen-lockfile --config.confirmModulesPurge=false
 RUN --mount=type=secret,id=TURBO_TOKEN \
   TURBO_TOKEN="$(cat /run/secrets/TURBO_TOKEN)" BUILD_MODE=production pnpm run build
 RUN pnpm run clean-deps
-RUN pnpm install --prod
+# `infra` is the CDK app that deploys the screenshot-processing Lambdas. The
+# server imports nothing from it, and aws-cdk-lib bundles its own dependencies.
+RUN pnpm install --prod --filter='!@argos/infra'
 # Lockfiles that a dependency ships inside its own tarball. Nothing installs from
 # them, but image scanners read them and report versions the image does not have.
 RUN rm -f node_modules/.pnpm/@apollo+protobufjs@*/node_modules/@apollo/protobufjs/cli/package-lock.json

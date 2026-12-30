@@ -155,11 +155,13 @@ type ScreenshotUploadRequest = z.infer<typeof ScreenshotUploadRequestSchema>;
 
 const UniqueScreenshotUploadsSchema = z
   .array(ScreenshotUploadRequestSchema)
-  .max(MAX_SCREENSHOTS_PER_BUILD, { message: tooManyScreenshotsMessage })
   .refine(
     (items) => new Set(items.map((item) => item.key)).size === items.length,
     { message: "Must be an array of uploads with unique keys" },
-  );
+  )
+  // Keep `max` last. As the first check, zod reports it as an aborting issue and
+  // the request body union then answers "Invalid input" without this message.
+  .max(MAX_SCREENSHOTS_PER_BUILD, { message: tooManyScreenshotsMessage });
 
 const LegacyUploadRequestSchema = z.object({
   screenshotKeys: UniqueSha256HashArraySchema.refine(withinScreenshotLimit, {
