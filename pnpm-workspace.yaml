@@ -9,13 +9,16 @@ catalog:
   react: ^19.3.0
   react-dom: ^19.3.0
   react-router: ^8.4.0
-  zod: ^4.6.5
+  zod: ^4.6.6
 
 overrides:
   '@types/react': "catalog:"
   '@types/react-dom': "catalog:"
   browserslist: ^4.28.7
   dompurify: ^3.4.0
+  # htmlparser2 8 (react-email > html-to-text) stays on domutils 3, which has no
+  # fix for CVE-2026-145164.
+  domutils: ^4.1.0
   esbuild: ^0.28.1
   file-type: ^21.3.2
   # Apollo Server only supports graphql 16 (@apollo/server 5.5.1 peers on
@@ -31,10 +34,10 @@ overrides:
   react: "catalog:"
   react-dom: "catalog:"
   react-router: "catalog:"
-  sharp: ^0.35.1
+  sharp: ^0.35.5
   uuid: ^14.0.0
   undici: ^8.12.2
-  ws: ^8.20.1
+  ws: ^8.23.0
 
 allowBuilds:
   "@apollo/protobufjs": true
