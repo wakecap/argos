@@ -35,7 +35,7 @@
     "@shikijs/langs": "^4.4.3",
     "@simplewebauthn/browser": "^14.0.0",
     "@storybook/addon-a11y": "^10.6.0",
-    "@storybook/addon-vitest": "^10.6.0",
+    "@storybook/addon-vitest": "^10.6.2",
     "@storybook/react-vite": "^10.6.0",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-virtual": "^3.14.13",
