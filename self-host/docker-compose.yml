@@ -93,7 +93,8 @@ services:
   # Applies any migrations newer than structure.sql, then exits.
   migrate:
     image: argos-selfhost:local
-    command: ["sh", "-c", "cd apps/backend && ./node_modules/.bin/knex migrate:latest"]
+    command:
+      ["sh", "-c", "cd apps/backend && ./node_modules/.bin/knex migrate:latest"]
     env_file: .env
     depends_on:
       postgres:
