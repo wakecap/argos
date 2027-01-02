@@ -60,5 +60,9 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack 
   /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
   /usr/local/bin/pnpm /usr/local/bin/pnpx /usr/local/bin/yarn /usr/local/bin/yarnpkg \
   /opt/yarn*
+# Nothing here calls perl, and Debian 12 has no fix for its CRITICAL CVEs
+# (CVE-2026-151128, CVE-2026-151129). Without it, `apt-get install` of a package
+# with perl maintainer scripts fails, so install packages above this line.
+RUN dpkg --purge --force-depends --force-remove-essential perl-base
 WORKDIR /app
 COPY --from=build /app /app
